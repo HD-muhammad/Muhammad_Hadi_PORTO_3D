@@ -12,9 +12,14 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 
 <body>
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+    
     <!-- Particle Background -->
     <div id="particles-container"></div>
 
@@ -22,8 +27,10 @@
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#home" class="nav-logo">
-                <span class="logo-text">MH</span>
-                <span class="logo-dot"></span>
+                <div class="logo-3d">
+                    <span class="logo-text">MH</span>
+                    <span class="logo-dot"></span>
+                </div>
             </a>
             <div class="nav-menu" id="nav-menu">
                 <a href="#home" class="nav-link active">Home</a>
@@ -52,7 +59,7 @@
                 </div>
                 <h1 class="hero-title">
                     <span class="title-line">Saya</span>
-                    <span class="title-name">Muhammad Hadi</span>
+                    <span class="title-name glitch-text" data-text="Muhammad Hadi">Muhammad Hadi</span>
                 </h1>
                 <div class="typewriter-container">
                     <span class="static-text">Seorang </span>
@@ -63,35 +70,46 @@
                     Membangun solusi digital inovatif dengan Python & AI
                 </p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
+                    <a href="#projects" class="btn btn-primary btn-3d">
                         <span>Lihat Portfolio</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="#contact" class="btn btn-secondary">
+                    <a href="#contact" class="btn btn-secondary btn-3d">
                         <span>Hubungi Saya</span>
                     </a>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="profile-container">
-                    <div class="profile-ring"></div>
-                    <div class="profile-ring ring-2"></div>
-                    <div class="profile-image">
+                <div class="profile-container-3d">
+                    <div class="cube-wrapper">
+                        <div class="cube">
+                            <div class="cube-face front"><i class="fab fa-python"></i></div>
+                            <div class="cube-face back"><i class="fas fa-code"></i></div>
+                            <div class="cube-face right"><i class="fas fa-brain"></i></div>
+                            <div class="cube-face left"><i class="fas fa-shield-alt"></i></div>
+                            <div class="cube-face top"><i class="fab fa-docker"></i></div>
+                            <div class="cube-face bottom"><i class="fas fa-database"></i></div>
+                        </div>
+                    </div>
+                    <div class="profile-ring-3d"></div>
+                    <div class="profile-ring-3d ring-2"></div>
+                    <div class="profile-ring-3d ring-3"></div>
+                    <div class="profile-image-3d">
                         <div class="profile-placeholder">
                             <i class="fas fa-user"></i>
                         </div>
                     </div>
-                    <div class="floating-icons">
-                        <div class="floating-icon icon-1"><i class="fab fa-python"></i></div>
-                        <div class="floating-icon icon-2"><i class="fas fa-robot"></i></div>
-                        <div class="floating-icon icon-3"><i class="fas fa-code"></i></div>
-                        <div class="floating-icon icon-4"><i class="fas fa-shield-alt"></i></div>
+                    <div class="floating-icons-3d">
+                        <div class="floating-icon-3d icon-1"><i class="fab fa-python"></i></div>
+                        <div class="floating-icon-3d icon-2"><i class="fas fa-robot"></i></div>
+                        <div class="floating-icon-3d icon-3"><i class="fas fa-code"></i></div>
+                        <div class="floating-icon-3d icon-4"><i class="fas fa-shield-alt"></i></div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="scroll-indicator">
-            <div class="mouse">
+            <div class="mouse-3d">
                 <div class="wheel"></div>
             </div>
             <span>Scroll Down</span>
@@ -106,38 +124,47 @@
                 <h2 class="section-title">Background & Experience</h2>
             </div>
             <div class="about-content">
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-graduation-cap"></i>
+                <div class="about-card card-3d" data-tilt>
+                    <div class="card-inner">
+                        <div class="about-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="about-text">
+                            <h3>Pendidikan</h3>
+                            <p>Lulusan <strong>Politeknik Siber dan Sandi Negara</strong> Angkatan-17</p>
+                            <span class="about-tag">Bidang RPLK</span>
+                        </div>
                     </div>
-                    <div class="about-text">
-                        <h3>Pendidikan</h3>
-                        <p>Lulusan <strong>Politeknik Siber dan Sandi Negara</strong> Angkatan-17</p>
-                        <span class="about-tag">Bidang RPLK</span>
-                    </div>
+                    <div class="card-glow"></div>
                 </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-laptop-code"></i>
+                <div class="about-card card-3d" data-tilt>
+                    <div class="card-inner">
+                        <div class="about-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="about-text">
+                            <h3>Fokus</h3>
+                            <p>Full Stack Development dengan spesialisasi Python dan aplikasi berbasis AI</p>
+                            <span class="about-tag">AI & Automation</span>
+                        </div>
                     </div>
-                    <div class="about-text">
-                        <h3>Fokus</h3>
-                        <p>Full Stack Development dengan spesialisasi Python dan aplikasi berbasis AI</p>
-                        <span class="about-tag">AI & Automation</span>
-                    </div>
+                    <div class="card-glow"></div>
                 </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <i class="fas fa-shield-alt"></i>
+                <div class="about-card card-3d" data-tilt>
+                    <div class="card-inner">
+                        <div class="about-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="about-text">
+                            <h3>Background</h3>
+                            <p>Menggabungkan keahlian cybersecurity dengan development untuk solusi yang aman</p>
+                            <span class="about-tag">Cyber Security</span>
+                        </div>
                     </div>
-                    <div class="about-text">
-                        <h3>Background</h3>
-                        <p>Menggabungkan keahlian cybersecurity dengan development untuk solusi yang aman</p>
-                        <span class="about-tag">Cyber Security</span>
-                    </div>
+                    <div class="card-glow"></div>
                 </div>
             </div>
-            <div class="stats-container">
+            <div class="stats-container stats-3d">
                 <div class="stat-item">
                     <span class="stat-number" data-target="5">0</span>
                     <span class="stat-plus">+</span>
@@ -164,12 +191,12 @@
                 <span class="section-tag">Riwayat Pendidikan</span>
                 <h2 class="section-title">Education</h2>
             </div>
-            <div class="timeline">
-                <div class="timeline-item">
+            <div class="timeline timeline-3d">
+                <div class="timeline-item" data-tilt data-tilt-max="5">
                     <div class="timeline-marker">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
-                    <div class="timeline-content">
+                    <div class="timeline-content card-3d">
                         <div class="timeline-header">
                             <h3>Politeknik Siber dan Sandi Negara</h3>
                             <span class="timeline-date">Angkatan 17</span>
@@ -184,11 +211,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="timeline-item">
+                <div class="timeline-item" data-tilt data-tilt-max="5">
                     <div class="timeline-marker">
                         <i class="fas fa-school"></i>
                     </div>
-                    <div class="timeline-content">
+                    <div class="timeline-content card-3d">
                         <div class="timeline-header">
                             <h3>SMA Banua Bilingual Boarding School</h3>
                             <span class="timeline-date">High School</span>
@@ -214,9 +241,12 @@
                 <h2 class="section-title">Certifications</h2>
             </div>
             <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-shield-alt"></i>
+                <div class="cert-card card-3d" data-tilt>
+                    <div class="cert-badge-3d">
+                        <div class="badge-inner">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="badge-ring"></div>
                     </div>
                     <div class="cert-content">
                         <h3>CND</h3>
@@ -227,10 +257,14 @@
                             <span>Verified</span>
                         </div>
                     </div>
+                    <div class="card-glow"></div>
                 </div>
-                <div class="cert-card">
-                    <div class="cert-badge ceh">
-                        <i class="fas fa-user-secret"></i>
+                <div class="cert-card card-3d" data-tilt>
+                    <div class="cert-badge-3d ceh">
+                        <div class="badge-inner">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="badge-ring"></div>
                     </div>
                     <div class="cert-content">
                         <h3>CEH</h3>
@@ -241,6 +275,7 @@
                             <span>Verified</span>
                         </div>
                     </div>
+                    <div class="card-glow"></div>
                 </div>
             </div>
         </div>
@@ -253,66 +288,72 @@
                 <span class="section-tag">Keahlian</span>
                 <h2 class="section-title">Skills & Technologies</h2>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card" data-aos="fade-up">
+            <div class="skills-grid-3d">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon python">
                         <i class="fab fa-python"></i>
                     </div>
                     <h3>Python</h3>
                     <p>Backend development, automation, scripting</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="95"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="95"></div>
                     </div>
+                    <span class="skill-percent">95%</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon ai">
                         <i class="fas fa-brain"></i>
                     </div>
                     <h3>AI/ML</h3>
                     <p>Machine learning, deep learning, NLP</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="85"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="85"></div>
                     </div>
+                    <span class="skill-percent">85%</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon web">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3>Web Development</h3>
                     <p>Full stack web applications</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="90"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="90"></div>
                     </div>
+                    <span class="skill-percent">90%</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon security">
                         <i class="fas fa-shield-alt"></i>
                     </div>
                     <h3>Cyber Security</h3>
                     <p>Security analysis, penetration testing</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="80"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="80"></div>
                     </div>
+                    <span class="skill-percent">80%</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon docker">
                         <i class="fab fa-docker"></i>
                     </div>
                     <h3>Docker</h3>
                     <p>Containerization & deployment</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="85"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="85"></div>
                     </div>
+                    <span class="skill-percent">85%</span>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="skill-card-3d" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
                     <div class="skill-icon database">
                         <i class="fas fa-database"></i>
                     </div>
                     <h3>Database</h3>
                     <p>SQL, NoSQL, data management</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-progress="88"></div>
+                    <div class="skill-bar-3d">
+                        <div class="skill-progress-3d" data-progress="88"></div>
                     </div>
+                    <span class="skill-percent">88%</span>
                 </div>
             </div>
         </div>
@@ -325,16 +366,16 @@
                 <span class="section-tag">Portfolio</span>
                 <h2 class="section-title">Featured Projects</h2>
             </div>
-            <div class="projects-grid">
-                <div class="project-card featured">
+            <div class="projects-grid-3d">
+                <div class="project-card-3d featured" data-tilt data-tilt-scale="1.02">
                     <div class="project-image">
                         <div class="project-placeholder">
                             <i class="fas fa-robot"></i>
                         </div>
-                        <div class="project-overlay">
+                        <div class="project-overlay-3d">
                             <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fas fa-external-link-alt"></i></a>
                             </div>
                         </div>
                     </div>
@@ -348,16 +389,17 @@
                             <span>FastAPI</span>
                         </div>
                     </div>
+                    <div class="card-glow"></div>
                 </div>
-                <div class="project-card">
+                <div class="project-card-3d" data-tilt data-tilt-scale="1.02">
                     <div class="project-image">
                         <div class="project-placeholder">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <div class="project-overlay">
+                        <div class="project-overlay-3d">
                             <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fas fa-external-link-alt"></i></a>
                             </div>
                         </div>
                     </div>
@@ -371,16 +413,17 @@
                             <span>PostgreSQL</span>
                         </div>
                     </div>
+                    <div class="card-glow"></div>
                 </div>
-                <div class="project-card">
+                <div class="project-card-3d" data-tilt data-tilt-scale="1.02">
                     <div class="project-image">
                         <div class="project-placeholder">
                             <i class="fas fa-lock"></i>
                         </div>
-                        <div class="project-overlay">
+                        <div class="project-overlay-3d">
                             <div class="project-links">
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link-3d"><i class="fas fa-external-link-alt"></i></a>
                             </div>
                         </div>
                     </div>
@@ -394,6 +437,7 @@
                             <span>Shell</span>
                         </div>
                     </div>
+                    <div class="card-glow"></div>
                 </div>
             </div>
             <div class="projects-cta">
@@ -410,14 +454,14 @@
                 <h2 class="section-title">Let's Connect</h2>
             </div>
             <div class="contact-content">
-                <div class="contact-info">
+                <div class="contact-info card-3d">
                     <p class="contact-description">
                         Tertarik untuk berkolaborasi atau punya pertanyaan?
                         Jangan ragu untuk menghubungi saya!
                     </p>
                     <div class="contact-methods">
                         <div class="contact-method">
-                            <div class="contact-icon">
+                            <div class="contact-icon-3d">
                                 <i class="fas fa-envelope"></i>
                             </div>
                             <div class="contact-detail">
@@ -426,7 +470,7 @@
                             </div>
                         </div>
                         <div class="contact-method">
-                            <div class="contact-icon">
+                            <div class="contact-icon-3d">
                                 <i class="fab fa-linkedin"></i>
                             </div>
                             <div class="contact-detail">
@@ -435,7 +479,7 @@
                             </div>
                         </div>
                         <div class="contact-method">
-                            <div class="contact-icon">
+                            <div class="contact-icon-3d">
                                 <i class="fab fa-github"></i>
                             </div>
                             <div class="contact-detail">
@@ -445,7 +489,7 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form card-3d" id="contact-form">
                     <div class="form-group">
                         <input type="text" id="name" placeholder=" " required>
                         <label for="name">Nama</label>
@@ -461,7 +505,7 @@
                         <label for="message">Pesan</label>
                         <span class="focus-border"></span>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-submit">
+                    <button type="submit" class="btn btn-primary btn-3d btn-submit">
                         <span>Kirim Pesan</span>
                         <i class="fas fa-paper-plane"></i>
                     </button>
@@ -482,10 +526,10 @@
                     &copy; 2025 Muhammad Hadi. All rights reserved.
                 </p>
                 <div class="footer-social">
-                    <a href="https://github.com/HD-muhammad" class="social-link"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/HD-muhammad" class="social-link-3d"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link-3d"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link-3d"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link-3d"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
